@@ -35,10 +35,50 @@ For å kjøre alle tjenester bortsett fra f.eks. innsyn-api:
 docker compose up --scale sosialhjelp-innsyn-api=0 -d
 ```
 
+For å starte fagsystem-mock mot mock-alt-api:
+
+```shell
+docker compose up -d --pull always sosialhjelp-fagsystem-mock
+```
+
+Åpne http://localhost:3003/sosialhjelp/fagsystem-mock/.
+Mock-alt-api startes automatisk, og fagsystem-mock venter til API-et er klart.
+Tjenesten bruker `sosialhjelp-fagsystem-mock-mock:latest`, som bygges for mock-alt.
+Lenken til innsyn peker til http://localhost:3000/sosialhjelp/innsyn og krever at
+innsyn og tilhørende tjenester også kjører.
+
+Hvis du kjører fagsystem-mock fra IDE, kan du utelate containeren:
+
+```shell
+docker compose up --scale sosialhjelp-fagsystem-mock=0 -d
+```
+
 For å hente nyeste versjon av images:
 
 ```shell
 docker-compose pull
+```
+
+## Søknad-api
+
+Start søknad-api med avhengighetene:
+
+```shell
+docker compose up -d sosialhjelp-soknad-api
+```
+
+API-et kjører på http://localhost:8181/sosialhjelp/soknad-api med profilene
+`log-console,mock-alt,local`. Det bruker tjenestene i Compose, inkludert
+`postgres-soknad` og Redis uten passord.
+
+**Advarsel:** Med disse profilene sletter og gjenoppretter Flyway søknadsskjemaet
+i `soknaddb` ved hver applikasjonsstart. Bruk bare lokale testdata som kan slettes.
+
+Hvis du kjører søknad-api fra IDE, kan du utelate containeren og la mock-alt-api
+bruke API-et på maskinen:
+
+```shell
+SOKNAD_API_DOCKER_COMPOSE=false docker compose up --scale sosialhjelp-soknad-api=0 -d
 ```
 
 ## Postgres for innsyn-api

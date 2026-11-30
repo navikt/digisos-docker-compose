@@ -49,6 +49,23 @@ services:
     ports:
       - "3008:3008"
 
+  sosialhjelp-fagsystem-mock:
+    container_name: sosialhjelp-fagsystem-mock
+    image: europe-north1-docker.pkg.dev/nais-management-233d/teamdigisos/sosialhjelp-fagsystem-mock-mock:latest
+    depends_on:
+      sosialhjelp-mock-alt-api:
+        condition: service_healthy
+    ports:
+      - "3003:3000"
+    environment:
+      HOSTNAME: "0.0.0.0"
+      FAGSYSTEM_TARGET: mock-alt
+      FAGSYSTEM_BACKEND_HOST: sosialhjelp-mock-alt-api
+      FAGSYSTEM_BACKEND_PORT: "8989"
+      FAGSYSTEM_BACKEND_BASE_PATH: /sosialhjelp/mock-alt-api
+      FAGSYSTEM_BACKEND_HTTPS: "false"
+      INNSYN_URL: http://localhost:3000/sosialhjelp/innsyn
+
   redis:
     container_name: redis
     image: redis:7
@@ -152,6 +169,11 @@ services:
       - POSTGRES_PASSWORD=soknad1234
       - POSTGRES_USER=soknad
       - POSTGRES_DB=soknaddb
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U soknad -d soknaddb"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
 
   postgres-innsyn:
     image: postgres:18
