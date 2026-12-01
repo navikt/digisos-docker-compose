@@ -22,7 +22,7 @@ services:
 
   sosialhjelp-mock-alt-api:
     container_name: sosialhjelp-mock-alt-api
-    image: europe-north1-docker.pkg.dev/nais-management-233d/teamdigisos/sosialhjelp-mock-alt-api:2026.11.17-02.15-3c9e277
+    image: europe-north1-docker.pkg.dev/nais-management-233d/teamdigisos/sosialhjelp-mock-alt-api:2026.12.01-07.07-1c59b9c
     ports:
       - "8989:8989"
     healthcheck:
@@ -38,6 +38,7 @@ services:
       timeout: 2s
       retries: 10
     environment:
+      - SPRING_PROFILES_ACTIVE=log-console
       - INNSYN_API_VIA_DOCKER_COMPOSE=${INNSYN_API_DOCKER_COMPOSE:-true}
       - SOKNAD_API_VIA_DOCKER_COMPOSE=${SOKNAD_API_DOCKER_COMPOSE:-true}
 
@@ -51,10 +52,7 @@ services:
 
   sosialhjelp-fagsystem-mock:
     container_name: sosialhjelp-fagsystem-mock
-    image: europe-north1-docker.pkg.dev/nais-management-233d/teamdigisos/sosialhjelp-fagsystem-mock-mock:2026.11.30-11.42-cb9c4e5
-    depends_on:
-      sosialhjelp-mock-alt-api:
-        condition: service_healthy
+    image: europe-north1-docker.pkg.dev/nais-management-233d/teamdigisos/sosialhjelp-fagsystem-mock-mock:2026.12.01-07.37-8557d18
     ports:
       - "3003:3000"
     environment:
